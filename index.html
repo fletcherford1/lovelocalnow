@@ -93,6 +93,9 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
 .logos.back .roll-track{animation-direction:reverse;animation-duration:100s}
 .roll-track li{flex:0 0 auto;display:grid;place-items:center}
 .roll-track img{display:block;max-width:200px;max-height:84px;width:auto;height:auto;object-fit:contain}
+.spot .roll-window{padding:30px 0}
+.spot .roll-track img{opacity:.45;transform:scale(.86);transform-origin:center;will-change:transform,opacity}
+@media (max-width:640px){.spot .roll-window{padding:22px 0}}
 @keyframes roll{to{transform:translateX(calc(-50% - 32px))}}
 @media (max-width:640px){.roll-track{gap:40px}.roll-track img{max-width:150px;max-height:62px}}
 @media (prefers-reduced-motion:reduce){.roll-window{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.roll-track li[aria-hidden]{display:none}}
@@ -461,6 +464,31 @@ for (const form of document.querySelectorAll("form.apply")) {
     statusEl.textContent = attaching ? "Your email app should open. Attach your resume there, then press send." : "Your email app should open with the message ready. Press send there to finish.";
   });
 }
+
+/* Logo roll spotlight: whichever logo is passing the middle of the screen grows and
+   brightens, and the rest sit back. Skipped when the visitor prefers reduced motion. */
+(() => {
+  const rows = document.querySelector(".rows");
+  if (!rows || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  rows.classList.add("spot");
+  const items = [...rows.querySelectorAll(".roll-track li")].map(li => ({ li, img: li.querySelector("img") }));
+  let visible = false;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) requestAnimationFrame(tick); }).observe(rows);
+  function tick() {
+    if (!visible) return;
+    const mid = innerWidth / 2, reach = Math.min(innerWidth * 0.42, 420);
+    const rects = items.map(it => it.li.getBoundingClientRect());
+    items.forEach((it, i) => {
+      const r = rects[i];
+      if (r.right < -80 || r.left > innerWidth + 80) return;
+      const t = Math.max(0, 1 - Math.abs(r.left + r.width / 2 - mid) / reach);
+      const e = t * t * (3 - 2 * t);
+      it.img.style.transform = "scale(" + (0.86 + 0.54 * e).toFixed(3) + ")";
+      it.img.style.opacity = (0.45 + 0.55 * e).toFixed(3);
+    });
+    requestAnimationFrame(tick);
+  }
+})();
 </script>
 </body>
 </html>
