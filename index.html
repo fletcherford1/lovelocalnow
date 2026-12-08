@@ -217,12 +217,7 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
         <li>Commercial space</li><li>Residential space</li><li>Tower space</li>
       </ul>
     </div>
-    <form class="apply" id="lease-form" data-route="leasing" action="https://formsubmit.co/fletcherford@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_subject" value="">
-      <input type="hidden" name="_next" value="">
+    <form class="apply" id="lease-form" data-route="leasing" novalidate>
       <h3>Ask about a space</h3>
       <div class="row">
         <label for="ls-name">Full name<input id="ls-name" name="name" type="text" autocomplete="name" required></label>
@@ -237,7 +232,7 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
       <label for="ls-where">City or area<input id="ls-where" name="area" type="text" placeholder="Davenport, Kewanee, Sterling..."></label>
       <label for="ls-note">What you need<textarea id="ls-note" name="message" rows="4" placeholder="Square feet, budget, move-in date, a view of the river..."></textarea></label>
       <button type="submit">Send inquiry</button>
-      <p class="status" role="status" aria-live="polite">Goes straight to our leasing inbox. A real person answers.</p>
+      <p class="status" role="status" aria-live="polite">Pressing send opens your email app with the message ready to go.</p>
     </form>
   </div>
 </section>
@@ -323,8 +318,8 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
 .apply .status{font-size:14px;color:var(--mist);margin:0}
 .apply .status.ok{color:#fff;font-weight:700;background:rgba(159,211,255,.16);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .apply .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.apply input[type=file]{padding:10px;font-size:14px}
-.apply .hint{font-weight:500;letter-spacing:0;opacity:.8}
+.apply label.check{flex-direction:row;align-items:center;gap:10px;font-size:14px;letter-spacing:0;color:#fff}
+.apply label.check input{width:20px;height:20px;flex:none;padding:0}
 @media (max-width:480px){.apply .row{grid-template-columns:1fr}}
 .pending{display:inline-block;font:600 15px/1.3 var(--body);padding:13px 18px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.5);color:var(--mist);margin-top:18px}
 @media (max-width:800px){.careers{grid-template-columns:1fr}}
@@ -340,12 +335,7 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
         <li>Servers</li><li>Bartenders</li><li>Hosts</li><li>Cooks</li><li>Managers</li>
       </ul>
     </div>
-    <form class="apply" id="apply-form" data-route="general" action="https://formsubmit.co/president@mediamadelocal.com" method="POST" enctype="multipart/form-data" novalidate>
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_subject" value="">
-      <input type="hidden" name="_next" value="">
+    <form class="apply" id="apply-form" data-route="general" novalidate>
       <h3>Apply in two minutes</h3>
       <div class="row">
         <label for="ap-name">Full name<input id="ap-name" name="name" type="text" autocomplete="name" required></label>
@@ -364,10 +354,11 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
       </label>
       <label for="ap-role">Position you want<input id="ap-role" name="position" type="text" list="ap-roles" placeholder="Server, bartender, cook..."></label>
       <datalist id="ap-roles"><option value="Server"><option value="Bartender"><option value="Host"><option value="Cook"><option value="Manager"></datalist>
-      <label for="ap-note">Experience and availability<textarea id="ap-note" name="message" rows="4" placeholder="Tell us what you are good at. Modesty optional."></textarea></label>
-      <label for="ap-resume">Resume (optional)<input id="ap-resume" name="resume" type="file" accept=".pdf,.doc,.docx,.rtf,.txt,application/pdf"><span class="hint">PDF or Word, up to 5 MB.</span></label>
+      <label for="ap-history">Job history<textarea id="ap-history" name="history" rows="5" placeholder="Your last two or three jobs: where, what you did, and how long."></textarea></label>
+      <label class="check" for="ap-attach"><input id="ap-attach" name="attach" type="checkbox" value="yes"> I will attach my resume to the email instead</label>
+      <label for="ap-note">Availability and anything else<textarea id="ap-note" name="message" rows="3" placeholder="Days and hours you can work. Modesty optional."></textarea></label>
       <button type="submit">Send application</button>
-      <p class="status" role="status" aria-live="polite">Goes straight to the hiring inbox for the company you pick.</p>
+      <p class="status" role="status" aria-live="polite">Give us your job history or attach a resume. Pressing send opens your email app with the message ready to go.</p>
     </form>
   </div>
 </section>
@@ -410,18 +401,18 @@ footer img{width:min(100%,340px);display:block;margin-left:-6px}
   </div>
 </footer>
 <script>
-/* How the forms send: a normal form post to FormSubmit, which emails the right inbox
-   (with the resume attached) and then returns the visitor to this page. */
-const FORMSUBMIT = "https://formsubmit.co/";
+/* How the forms send: the same way as alteredradio.com. Pressing Send opens the visitor's
+   own email app with the message filled in and addressed to the right inbox. */
 const INBOX = {
   "barrel-house": "careers@barrelhouseqc.com",
   "workflow": "ceo@workflowcorp.com",
   "general": "president@mediamadelocal.com",
   "leasing": "fletcherford@gmail.com"
 };
-const MAX_RESUME = 5 * 1024 * 1024;
+const LABELS = {name:"Name", phone:"Phone", email:"Email", company:"Company", position:"Position", history:"Job history", interest:"Interested in", area:"City or area", message:"Details"};
 const HINTS = {"Barrel House": "Server, bartender, cook...", "Regional Media": "Sales, on-air, news, engineering...", "Workflow": "Support, sales, developer...", "Social Indoor": "Sales, installer..."};
 const company = document.getElementById("ap-company"), role = document.getElementById("ap-role");
+const history_ = document.getElementById("ap-history"), attach = document.getElementById("ap-attach");
 function routeFor(form) {
   if (form.id !== "apply-form") return form.dataset.route;
   if (company.value.startsWith("Barrel House")) return "barrel-house";
@@ -433,38 +424,32 @@ company.addEventListener("change", () => {
   role.placeholder = key ? HINTS[key] : "The kind of work you want";
   if (company.value.startsWith("Barrel House")) role.setAttribute("list", "ap-roles"); else role.removeAttribute("list");
 });
-const sent = new URLSearchParams(location.search).get("sent");
 for (const form of document.querySelectorAll("form.apply")) {
   const statusEl = form.querySelector(".status");
-  const leasing = form.id === "lease-form";
-  if (sent === form.id) {
-    statusEl.textContent = leasing ? "Got it. We will be in touch about the space." : "Application received. Thank you. We will be in touch.";
-    statusEl.classList.add("ok");
-    history.replaceState(null, "", location.pathname + location.hash);
-  }
   form.addEventListener("submit", (e) => {
+    e.preventDefault();
     let ok = true;
     for (const el of form.querySelectorAll("[required]")) {
       const good = el.value.trim() !== "" && el.checkValidity();
       el.classList.toggle("bad", !good); if (!good) ok = false;
     }
-    if (!ok) { e.preventDefault(); statusEl.textContent = "Please fill in your name, phone and a valid email."; return; }
-    const file = form.querySelector("input[type=file]");
-    if (file && file.files[0] && file.files[0].size > MAX_RESUME) {
-      e.preventDefault(); file.classList.add("bad");
-      statusEl.textContent = "That resume is over 5 MB. Please attach a smaller file."; return;
+    if (!ok) { statusEl.textContent = "Please fill in your name, phone and a valid email."; return; }
+    const leasing = form.id === "lease-form";
+    if (!leasing) {
+      const hasHistory = history_.value.trim().length >= 20;
+      history_.classList.toggle("bad", !hasHistory && !attach.checked);
+      if (!hasHistory && !attach.checked) { statusEl.textContent = "Please list your job history, or tick the box to attach a resume."; history_.focus(); return; }
     }
     const data = Object.fromEntries(new FormData(form));
-    form.elements._subject.value = leasing
-      ? "Leasing inquiry: " + data.interest + " (" + data.name + ")"
-      : "Job application: " + (data.position || "open position") + ", " + data.company + " (" + data.name + ")";
-    form.elements._next.value = location.origin + location.pathname + "?sent=" + form.id + "#" + (leasing ? "leasing" : "careers");
-    form.action = FORMSUBMIT + INBOX[routeFor(form)];
-    statusEl.textContent = "Sending...";
-    form.querySelector("button[type=submit]").disabled = true;
+    const attaching = data.attach === "yes"; delete data.attach;
+    const subject = leasing ? "Leasing inquiry: " + data.interest + " (" + data.name + ")" : "Job application: " + (data.position || "open position") + ", " + data.company + " (" + data.name + ")";
+    let body = Object.keys(data).filter(k => data[k]).map(k => (LABELS[k] || k) + ": " + data[k]).join("\n");
+    if (attaching) body += "\n\nResume: attached to this email. (Applicant: please attach your resume before you press send.)";
+    body += "\n\nSent from LoveLocalNow.com";
+    window.location.href = "mailto:" + INBOX[routeFor(form)] + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    statusEl.textContent = attaching ? "Your email app should open. Attach your resume there, then press send." : "Your email app should open with the message ready. Press send there to finish.";
   });
 }
-window.addEventListener("pageshow", () => { for (const b of document.querySelectorAll("form.apply button[type=submit]")) b.disabled = false; });
 </script>
 </body>
 </html>
