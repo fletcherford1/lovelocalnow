@@ -302,6 +302,12 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
 .person span{color:var(--mist);font-size:16px}
 @media (max-width:640px){.people{grid-template-columns:1fr}}
 .bio p{color:var(--mist);margin-bottom:16px;max-width:62ch}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.shots figcaption{font-size:13px;line-height:1.4;color:var(--mist);margin-top:8px}
+@media (max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.shots{grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}.shots figure{scroll-snap-align:start}}
 .bio details.more{margin-top:8px}
 .bio details.more summary{cursor:pointer;display:inline-block;font:700 15px/1 var(--body);color:var(--ink);background:var(--sky);padding:14px 20px;border-radius:999px;list-style:none;margin-bottom:22px}
 .bio details.more summary::-webkit-details-marker{display:none}
@@ -338,6 +344,12 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
         <p>He hosts Altered, a weekly radio hour and podcast about music, faith and perspective that grew out of The Fletcher Ford Show.</p>
       </details>
     </div>
+  </div>
+  <div class="wrap shots" aria-label="Photos">
+    <figure><img src="photos/barrel-house-front.jpg" width="960" height="720" loading="lazy" alt="Fletcher Ford standing outside Barrel House Downtown Davenport, with reopening signs in the windows"><figcaption>Outside Barrel House Downtown, getting ready to reopen.</figcaption></figure>
+    <figure><img src="photos/workflow-team.jpg" width="960" height="720" loading="lazy" alt="Two members of the Radio Workflow team in company shirts"><figcaption>On the road with Radio Workflow.</figcaption></figure>
+    <figure><img src="photos/iba-awards.jpg" width="960" height="720" loading="lazy" alt="Three men at the Illinois Broadcasters Association awards, one holding a Broadcaster of the Year plaque"><figcaption>At the Illinois Broadcasters Association awards.</figcaption></figure>
+    <figure><img src="photos/idea-bank.jpg" width="960" height="720" loading="lazy" alt="Fletcher Ford and Darren Brown with a guest at an International Broadcasters Idea Bank meeting"><figcaption>At the International Broadcasters Idea Bank.</figcaption></figure>
   </div>
   <div class="wrap family">
     <h3>Our leadership team</h3>
