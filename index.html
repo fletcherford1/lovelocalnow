@@ -106,7 +106,6 @@ main{overflow-x:clip}
 @media (max-width:640px){.orbit .roll-window,.orbit .roll-track{height:124px}.orbit .roll-track li{height:90px;margin-top:-45px}.orbit .roll-track img{max-height:78px}}
 @keyframes roll{to{transform:translateX(calc(-50% - 32px))}}
 @media (max-width:640px){.roll-track{gap:40px}.roll-track img{max-width:150px;max-height:62px}}
-@media (prefers-reduced-motion:reduce){.roll-window{overflow:visible;-webkit-mask-image:none;mask-image:none}.roll-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;gap:28px 48px;padding:0 24px;max-width:1120px;margin:0 auto}.roll-track li[aria-hidden]{display:none}.roll-track img{max-width:150px;max-height:64px}}
 </style>
 <div class="roll" id="companies">
   <div class="wrap"><div class="eyebrow">Companies we invest in</div></div>
@@ -601,10 +600,10 @@ for (const form of document.querySelectorAll("form.apply")) {
 
 /* Logo orbit: each row of logos sits on a slowly turning ring, so logos swing in from
    the side, face you at the front, and swing away. The two rings turn opposite ways.
-   Touch or hover to pause; drag to spin. Skipped when the visitor prefers reduced motion. */
+   Drag to spin. Runs for every visitor, at the site owner's request. */
 (() => {
   const rows = document.querySelector(".rows");
-  if (!rows || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!rows) return;
   rows.classList.add("orbit");
   const rings = [...rows.querySelectorAll(".roll-window")].map((win, i) => {
     const track = win.querySelector(".roll-track");
