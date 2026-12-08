@@ -54,6 +54,9 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
 
 <style>
 .hero{padding-top:70px;padding-bottom:60px}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:linear-gradient(180deg,rgba(3,26,54,.78) 0%,rgba(6,45,84,.80) 45%,rgba(10,61,110,.93) 82%,var(--blue) 100%),url(photos/hero-backroad.jpg) center 35%/cover no-repeat}
+main{overflow-x:clip}
 .hero h1{font-size:clamp(42px,9.4vw,104px);font-weight:800;margin:26px 0 26px;letter-spacing:-.035em;line-height:.98}
 .hero h1 span{color:var(--sky)}
 .hero .lead{font-size:clamp(18px,2.2vw,22px);line-height:1.5;color:var(--mist);max-width:56ch}
@@ -305,6 +308,7 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
 .shots figure{margin:0}
 .shots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+@media (min-width:521px){.shots .wide{grid-column:span 2;display:flex;flex-direction:column}.shots .wide img{aspect-ratio:auto;flex:1;min-height:0;height:0}}
 .shots figcaption{font-size:13px;line-height:1.4;color:var(--mist);margin-top:8px}
 @media (max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.shots{grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}.shots figure{scroll-snap-align:start}}
@@ -350,6 +354,9 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
     <figure><img src="photos/workflow-team.jpg" width="960" height="720" loading="lazy" alt="Two members of the Radio Workflow team in company shirts"><figcaption>On the road with Radio Workflow.</figcaption></figure>
     <figure><img src="photos/iba-awards.jpg" width="960" height="720" loading="lazy" alt="Three men at the Illinois Broadcasters Association awards, one holding a Broadcaster of the Year plaque"><figcaption>At the Illinois Broadcasters Association awards.</figcaption></figure>
     <figure><img src="photos/idea-bank.jpg" width="960" height="720" loading="lazy" alt="Fletcher Ford and Darren Brown with a guest at an International Broadcasters Idea Bank meeting"><figcaption>At the International Broadcasters Idea Bank.</figcaption></figure>
+    <figure class="wide"><img src="photos/backroad-crowd.jpg" width="1280" height="470" loading="lazy" alt="Festival crew on stage in front of a huge night-time crowd at the Back Road Music Festival"><figcaption>The crowd at the Back Road Music Festival in Galva, Illinois.</figcaption></figure>
+    <figure><img src="photos/backroad-team.jpg" width="960" height="720" loading="lazy" alt="Three men in Back Road Music Festival hats and shirts with all-access passes, the festival crowd behind them"><figcaption>All access at Back Road.</figcaption></figure>
+    <figure><img src="photos/with-mr-t.jpg" width="960" height="720" loading="lazy" alt="Fletcher Ford shaking hands with Mr. T, who is wearing stars-and-stripes overalls"><figcaption>With Mr. T.</figcaption></figure>
   </div>
   <div class="wrap family">
     <h3>Our leadership team</h3>
