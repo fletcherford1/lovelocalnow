@@ -131,6 +131,10 @@ main{overflow-x:clip}
 .card p{font-size:16px;color:var(--mist);margin-top:auto}
 .card.wide{grid-column:span 4;background:var(--blue);border-color:rgba(159,211,255,.4)}
 .card.wide h3{font-size:clamp(34px,5vw,56px)}
+.card-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.card-shots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.card.wide p{margin-top:0}
+@media (max-width:640px){.card-shots{grid-template-columns:repeat(2,1fr)}}
 .card.hq{background:var(--sky);border-color:var(--sky)}
 .card.hq:hover{background:var(--sky)}
 .card.hq h3{color:var(--ink)}.card.hq .where{color:var(--blue)}
@@ -150,6 +154,12 @@ main{overflow-x:clip}
         <div class="where">Worldwide</div>
         <h3>Software</h3>
         <p>Workflow Corporation builds Radio Workflow and the Buddy products, used by more than 1,000 radio stations around the world. Built by radio people who got tired of bad software.</p>
+        <div class="card-shots">
+          <img src="photos/wf-team-room.jpg" width="960" height="720" loading="lazy" alt="Four members of the Radio Workflow team working on laptops in a conference room with the Radio Workflow logo on the wall">
+          <img src="photos/wf-love-local-radio.jpg" width="960" height="720" loading="lazy" alt="A Radio Workflow team member with a station owner at the Love Local Radio booth">
+          <img src="photos/wf-booth-demo.jpg" width="960" height="720" loading="lazy" alt="Radio Workflow staff showing the software to a broadcaster at a conference booth">
+          <img src="photos/wf-trade-show.jpg" width="960" height="720" loading="lazy" alt="The Radio Workflow table at a trade show, with a banner reading Schedule your demo today">
+        </div>
       </div>
       <div class="card hq">
         <div class="where">Headquarters</div>
