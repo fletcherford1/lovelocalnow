@@ -259,6 +259,11 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
 .person span{color:var(--mist);font-size:16px}
 @media (max-width:640px){.people{grid-template-columns:1fr}}
 .bio p{color:var(--mist);margin-bottom:16px;max-width:62ch}
+.bio details.more{margin-top:8px}
+.bio details.more summary{cursor:pointer;display:inline-block;font:700 15px/1 var(--body);color:var(--ink);background:var(--sky);padding:14px 20px;border-radius:999px;list-style:none;margin-bottom:22px}
+.bio details.more summary::-webkit-details-marker{display:none}
+.bio details.more summary::after{content:" +"}
+.bio details.more[open] summary::after{content:" \2212"}
 .bio p:first-child{color:#fff;font-size:clamp(19px,2.2vw,23px);line-height:1.45;font-weight:500}
 @media (max-width:800px){.founder{grid-template-columns:1fr}}
 </style>
@@ -275,24 +280,30 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
     </div>
     <div class="bio">
       <p>Fletcher M. Ford is the founder and president of Ford Investment Group, the Davenport, Iowa company behind a family of businesses in radio, software, real estate and hospitality. Its software serves radio stations around the world, and its stations and property are in Iowa and Illinois.</p>
-      <p>He began in wireless retail, growing a single store into more than 30 locations across the Midwest, before moving into broadcasting.</p>
-      <p>He founded Regional Media and has built it to 20 radio signals and more than a dozen websites, buying and selling dozens of radio signals along the way. Its brands include Planet 93.9 KQCJ in the Quad Cities, the Hog Country Radio Network, the Star Radio Network, and the Regional Media News and Information Network, which carries local news on WKEI, WLMD, WZOE and WSDR and online at RegionalMediaNews.com. The company also runs Regional Media Digital, a white-label digital marketing service; community sites including BestOfSaukValley.com, BestOfTriCounties.com and BestOfWesternIllinois.com; LocalSportsNow.com; QC Big Deals; and Social Indoor Quad Cities, a network of advertising screens in local venues. Regional Media has also staged large concerts. Darren Brown now leads the stations day to day as chief executive.</p>
-      <p>Ford is chief executive of Workflow Corporation, which he started with co-founder Shane Zammit. Its Radio Workflow platform runs the business side of more than 1,000 radio stations and has grown into the Buddy family of products, among them Meet Buddy, Rev Buddy, Aircheck Buddy, Recruit Buddy, Signature Buddy and Table Buddy.</p>
-      <p>Through Ford Investment Group and Fletcher Properties he owns commercial property and broadcast towers in both states. He was a day from closing on a three-story building in downtown Davenport when it caught fire. He bought it anyway, restored it, and moved his companies downtown. The original Barrel House restaurant on its ground floor is reopening under his family's ownership.</p>
-      <p>He serves on the board of the Illinois Broadcasters Association and is a member of the International Broadcasters Idea Bank, a group limited to 100 broadcasters worldwide. He is certified by the Radio Advertising Bureau and as a Certified Digital Media Consultant, has won multiple national sales awards, and coaches new and veteran station owners. He also works as a business consultant to many small, locally owned businesses.</p>
-      <p>At home he leads campaigns that encourage people to spend locally.</p>
-      <p>His Christian faith is at the center of how he lives and leads. He is active in his church, and he describes faith as the thing that keeps you going when you do not have it all figured out.</p>
-      <p>He hosts Altered, a weekly radio hour and podcast about music, faith and perspective that grew out of The Fletcher Ford Show.</p>
+      <p>His first job was in a restaurant, working alongside Jeremy Ergle, the friend he grew up racing Hot Wheels with. He quit, took a job at Blockbuster, and met his wife, Audra, there. Then he bought his first business, a group of CD Warehouse stores.</p>
+      <p>From there he went into phones, growing a single wireless store into more than 30 locations, and then into broadcasting, where he founded Regional Media and built it to 20 radio signals, buying and selling dozens along the way. He is co-founder and chief executive of Workflow Corporation, whose software runs the business side of more than 1,000 radio stations around the world.</p>
+      <p>He owns commercial property and broadcast towers in Iowa and Illinois, serves on the board of the Illinois Broadcasters Association, and consults for small, locally owned businesses. His Christian faith is at the center of how he lives and leads.</p>
+      <details class="more">
+        <summary>Read the full story</summary>
+        <p>From CD Warehouse he moved into wireless retail, growing a single phone store into more than 30 locations across the Midwest, before moving into broadcasting.</p>
+        <p>He founded Regional Media and has built it to 20 radio signals and more than a dozen websites, buying and selling dozens of radio signals along the way. Its brands include Planet 93.9 KQCJ in the Quad Cities, the Hog Country Radio Network, the Star Radio Network, and the Regional Media News and Information Network, which carries local news on WKEI, WLMD, WZOE and WSDR and online at RegionalMediaNews.com. The company also runs Regional Media Digital, a white-label digital marketing service; community sites including BestOfSaukValley.com, BestOfTriCounties.com and BestOfWesternIllinois.com; LocalSportsNow.com; QC Big Deals; and Social Indoor Quad Cities, a network of advertising screens in local venues. Regional Media has also staged large concerts. Darren Brown now leads the stations day to day as chief executive.</p>
+        <p>Ford is chief executive of Workflow Corporation, which he started with co-founder Shane Zammit. Its Radio Workflow platform runs the business side of more than 1,000 radio stations and has grown into the Buddy family of products, among them Meet Buddy, Rev Buddy, Aircheck Buddy, Recruit Buddy, Signature Buddy and Table Buddy.</p>
+        <p>Through Ford Investment Group and Fletcher Properties he owns commercial property and broadcast towers in both states. He was a day from closing on a three-story building in downtown Davenport when it caught fire. He bought it anyway, restored it, and moved his companies downtown. The original Barrel House restaurant on its ground floor is reopening under his family's ownership.</p>
+        <p>He serves on the board of the Illinois Broadcasters Association and is a member of the International Broadcasters Idea Bank, a group limited to 100 broadcasters worldwide. He is certified by the Radio Advertising Bureau and as a Certified Digital Media Consultant, has won multiple national sales awards, and coaches new and veteran station owners. He also works as a business consultant to many small, locally owned businesses.</p>
+        <p>At home he leads campaigns that encourage people to spend locally.</p>
+        <p>His Christian faith is at the center of how he lives and leads. He is active in his church, and he describes faith as the thing that keeps you going when you do not have it all figured out.</p>
+        <p>He hosts Altered, a weekly radio hour and podcast about music, faith and perspective that grew out of The Fletcher Ford Show.</p>
+      </details>
     </div>
   </div>
   <div class="wrap family">
     <h3>Our leadership team</h3>
     <div class="people">
-      <div class="person"><img src="people/audra-ford.jpg" width="480" height="480" alt="Audra Ford"><div><b>Audra Ford</b><em>Chief Traffic Director, Workflow Corporation</em><span>Fletcher's wife. She leads the Traffic as a Service team, the traffic professionals who build logs, manage copy and reconcile billing for radio stations. She also puts up with her husband.</span></div></div>
+      <div class="person"><img src="people/audra-ford.jpg" width="480" height="480" alt="Audra Ford"><div><b>Audra Ford</b><em>Chief Traffic Director, Workflow Corporation</em><span>Fletcher's wife. She leads the Traffic as a Service team, the traffic professionals who build logs, manage copy and reconcile billing for radio stations. They met working at Blockbuster. She also puts up with her husband.</span></div></div>
       <div class="person"><img src="people/cammeron-ford.jpg" width="480" height="480" alt="Cammeron Ford"><div><b>Cammeron Ford</b><em>Systems and IT, Ford Investment Group</em><span>Fletcher's son. He is in charge of systems and IT for every company in the portfolio. He engineered every one of the radio stations, and he is the reason the Social Indoor screens in the restrooms work. If it plugs in, it is his problem.</span></div></div>
       <div class="person"><img src="people/shane-zammit.jpg" width="480" height="480" alt="Shane Zammit"><div><b>Shane Zammit</b><em>Co-founder, Treasurer and Chief Technology Officer, Workflow Corporation</em><span>Shane built the first version of Radio Workflow and leads the technology behind every Workflow product. He has fixed it before you finished describing it.</span></div></div>
       <div class="person"><img src="people/darren-brown.jpg" width="480" height="480" alt="Darren Brown"><div><b>Darren Brown</b><em>Chief Executive Officer, Regional Media</em><span>Darren runs the radio stations and Social Indoor Quad Cities day to day, and leads promotions and marketing for Barrel House Downtown. He has more jobs than business cards.</span></div></div>
-      <div class="person"><img src="people/jeremy-ergle.jpg" width="480" height="480" alt="Jeremy Ergle"><div><b>Jeremy Ergle</b><em>General Manager, Barrel House Downtown Davenport</em><span>Jeremy runs the downtown restaurant day to day, from the kitchen and the bar to the team on the floor. If the game was on and the food was hot, thank Jeremy.</span></div></div>
+      <div class="person"><img src="people/jeremy-ergle.jpg" width="480" height="480" alt="Jeremy Ergle"><div><b>Jeremy Ergle</b><em>General Manager, Barrel House Downtown Davenport</em><span>Jeremy runs the downtown restaurant day to day, from the kitchen and the bar to the team on the floor. He and Fletcher go back to Hot Wheels, and to the first restaurant either of them worked in. Now he runs Fletcher's. If the game was on and the food was hot, thank Jeremy.</span></div></div>
     </div>
   </div>
 </section>
