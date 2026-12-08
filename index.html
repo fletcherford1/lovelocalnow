@@ -44,6 +44,7 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
       <a href="#holdings">What we do</a>
       <a href="#start">Start here</a>
       <a href="#leasing">Leasing</a>
+      <a href="#advertise">Advertise</a>
       <a href="#about">About us</a>
       <a href="#contact">Contact</a>
       <a class="cta" href="#careers">Join our team</a>
@@ -199,9 +200,45 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
     <div class="routes">
       <a href="#careers"><strong>A career</strong><span>See openings and apply online.</span><i aria-hidden="true">→</i></a>
       <a href="#leasing"><strong>Space to lease</strong><span>Commercial or residential property.</span><i aria-hidden="true">→</i></a>
-      <a href="#contact"><strong>Advertising</strong><span>On our radio stations or indoor screens.</span><i aria-hidden="true">→</i></a>
+      <a href="#advertise"><strong>Advertising</strong><span>On our radio stations or indoor screens.</span><i aria-hidden="true">→</i></a>
       <a href="#leasing"><strong>Tower space</strong><span>Lease space on one of our towers.</span><i aria-hidden="true">→</i></a>
     </div>
+  </div>
+</section>
+
+<style>
+#advertise{background:var(--deep)}
+#advertise h2{max-width:14ch}
+#advertise .careers p{color:var(--mist)}
+</style>
+<section id="advertise" class="band">
+  <div class="wrap careers">
+    <div>
+      <div class="eyebrow">Advertising</div>
+      <h2>Put your business in front of local people.</h2>
+      <p>Advertise on our radio stations in Iowa and Illinois, on Social Indoor screens in Quad Cities venues, or online through our digital team. Tell us about your business and what you want to accomplish, and someone who knows the market will call you back.</p>
+      <ul class="roles" aria-label="Ways to advertise">
+        <li>Radio</li><li>Social Indoor screens</li><li>Digital marketing</li>
+      </ul>
+    </div>
+    <form class="apply" id="ad-form" data-route="general" novalidate>
+      <h3>Ask about advertising</h3>
+      <div class="row">
+        <label for="ad-name">Full name<input id="ad-name" name="name" type="text" autocomplete="name" required></label>
+        <label for="ad-phone">Phone<input id="ad-phone" name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label for="ad-email">Email<input id="ad-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="ad-business">Business name<input id="ad-business" name="business" type="text" autocomplete="organization"></label>
+      <label for="ad-kind">What you want to advertise on
+        <select id="ad-kind" name="interest">
+          <option>Radio</option><option>Social Indoor screens</option><option>Digital marketing</option><option>A mix, or not sure yet</option>
+        </select>
+      </label>
+      <label for="ad-where">City or area you want to reach<input id="ad-where" name="area" type="text" placeholder="Quad Cities, Kewanee, Sterling..."></label>
+      <label for="ad-note">What you want to accomplish<textarea id="ad-note" name="message" rows="4" placeholder="More customers, a grand opening, hiring, world domination..."></textarea></label>
+      <button type="submit">Send inquiry</button>
+      <p class="status" role="status" aria-live="polite">Pressing send opens your email app with the message ready to go.</p>
+    </form>
   </div>
 </section>
 
@@ -401,7 +438,7 @@ footer img{width:min(100%,340px);display:block;margin-left:-6px}
       <div><dt>President</dt><dd>Fletcher M. Ford</dd></div>
       <div><dt>Headquarters</dt><dd>210 Emerson Place, Suite 300 (top floor), Davenport, IA 52801</dd></div>
       <div><dt>Leasing and tower space</dt><dd>Use the <a href="#leasing">leasing form</a> and we will reply with what is available.</dd></div>
-      <div><dt>Advertising</dt><dd>For radio or indoor screen advertising, write to <a href="mailto:president@mediamadelocal.com">president@mediamadelocal.com</a>.</dd></div>
+      <div><dt>Advertising</dt><dd>Use the <a href="#advertise">advertising form</a> for radio, indoor screens or digital, and we will call you back.</dd></div>
       <div><dt>Applicants</dt><dd>Please apply through the <a href="#careers">careers section</a> so your application reaches a manager.</dd></div>
     </dl>
   </div>
@@ -423,7 +460,7 @@ const INBOX = {
   "general": "president@mediamadelocal.com",
   "leasing": "fletcherford@gmail.com"
 };
-const LABELS = {name:"Name", phone:"Phone", email:"Email", company:"Company", position:"Position", history:"Job history", interest:"Interested in", area:"City or area", message:"Details"};
+const LABELS = {name:"Name", phone:"Phone", email:"Email", business:"Business", company:"Company", position:"Position", history:"Job history", interest:"Interested in", area:"City or area", message:"Details"};
 const HINTS = {"Barrel House": "Server, bartender, cook...", "Regional Media": "Sales, on-air, news, engineering...", "Workflow": "Support, sales, developer...", "Social Indoor": "Sales, installer..."};
 const company = document.getElementById("ap-company"), role = document.getElementById("ap-role");
 const history_ = document.getElementById("ap-history"), attach = document.getElementById("ap-attach");
@@ -448,15 +485,15 @@ for (const form of document.querySelectorAll("form.apply")) {
       el.classList.toggle("bad", !good); if (!good) ok = false;
     }
     if (!ok) { statusEl.textContent = "Please fill in your name, phone and a valid email."; return; }
-    const leasing = form.id === "lease-form";
-    if (!leasing) {
+    const leasing = form.id === "lease-form", applying = form.id === "apply-form";
+    if (applying) {
       const hasHistory = history_.value.trim().length >= 20;
       history_.classList.toggle("bad", !hasHistory && !attach.checked);
       if (!hasHistory && !attach.checked) { statusEl.textContent = "Please list your job history, or tick the box to attach a resume."; history_.focus(); return; }
     }
     const data = Object.fromEntries(new FormData(form));
     const attaching = data.attach === "yes"; delete data.attach;
-    const subject = leasing ? "Leasing inquiry: " + data.interest + " (" + data.name + ")" : "Job application: " + (data.position || "open position") + ", " + data.company + " (" + data.name + ")";
+    const subject = leasing ? "Leasing inquiry: " + data.interest + " (" + data.name + ")" : !applying ? "Advertising inquiry: " + data.interest + " (" + (data.business || data.name) + ")" : "Job application: " + (data.position || "open position") + ", " + data.company + " (" + data.name + ")";
     let body = Object.keys(data).filter(k => data[k]).map(k => (LABELS[k] || k) + ": " + data[k]).join("\n");
     if (attaching) body += "\n\nResume: attached to this email. (Applicant: please attach your resume before you press send.)";
     body += "\n\nSent from LoveLocalNow.com";
