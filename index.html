@@ -35,7 +35,7 @@ nav{display:flex;gap:26px;align-items:center}
 nav a{font:600 14px/1 var(--body);text-decoration:none;white-space:nowrap;color:#fff}
 nav a:not(.cta):hover{color:var(--sky)}
 nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px;font-weight:700}
-@media (max-width:760px){nav a:not(.cta){display:none}.top .mark img{height:18px}}
+@media (max-width:920px){nav a:not(.cta){display:none}.top .mark img{height:18px}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -45,6 +45,7 @@ nav a.cta{background:#fff;color:var(--blue);padding:13px 18px;border-radius:12px
       <a href="#start">Start here</a>
       <a href="#leasing">Leasing</a>
       <a href="#advertise">Advertise</a>
+      <a href="#consulting">Consulting</a>
       <a href="#about">About us</a>
       <a href="#contact">Contact</a>
       <a class="cta" href="#careers">Join our team</a>
@@ -209,6 +210,7 @@ main{overflow-x:clip}
       <a href="#leasing"><strong>Space to lease</strong><span>Commercial or residential property.</span><i aria-hidden="true">→</i></a>
       <a href="#advertise"><strong>Advertising</strong><span>On our radio stations or indoor screens.</span><i aria-hidden="true">→</i></a>
       <a href="#leasing"><strong>Tower space</strong><span>Lease space on one of our towers.</span><i aria-hidden="true">→</i></a>
+      <a href="#consulting"><strong>Consulting</strong><span>Business and sales help, on site.</span><i aria-hidden="true">→</i></a>
     </div>
   </div>
 </section>
@@ -380,6 +382,49 @@ main{overflow-x:clip}
 </section>
 
 <style>
+#consulting{background:#fff;color:var(--ink)}
+#consulting .eyebrow{color:var(--blue);border-color:#dde7f1}#consulting .eyebrow::before{background:var(--blue)}
+#consulting h2{max-width:16ch}
+#consulting .careers p{color:#3d4f63}
+#consulting .roles li{border-color:#d3dfeb;color:var(--blue)}
+#consulting .apply{border-color:transparent;color:#fff}
+#consulting .apply h3{color:#fff}
+#consulting .careers p+p{margin-top:14px}
+#consulting .apply .status{color:var(--mist)}
+</style>
+<section id="consulting" class="band">
+  <div class="wrap careers">
+    <div>
+      <div class="eyebrow">Consulting</div>
+      <h2>Business and sales consulting.</h2>
+      <p>Fletcher M. Ford works directly with business owners and sales teams. He has built companies in retail, radio, software and hospitality, is certified by the Radio Advertising Bureau and as a Certified Digital Media Consultant, and has won multiple national sales awards. He coaches new and veteran radio station owners and consults for small, locally owned businesses.</p>
+      <p>He travels. He will come to your business for a day of sales training, a planning session with your leadership, or an ongoing engagement, wherever you are.</p>
+      <ul class="roles" aria-label="Ways to work together">
+        <li>Sales training</li><li>Business strategy</li><li>Station owner coaching</li><li>On-site visits</li>
+      </ul>
+    </div>
+    <form class="apply" id="consult-form" data-route="general" novalidate>
+      <h3>Ask about consulting</h3>
+      <div class="row">
+        <label for="co-name">Full name<input id="co-name" name="name" type="text" autocomplete="name" required></label>
+        <label for="co-phone">Phone<input id="co-phone" name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label for="co-email">Email<input id="co-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="co-business">Business name<input id="co-business" name="business" type="text" autocomplete="organization"></label>
+      <label for="co-kind">What you need help with
+        <select id="co-kind" name="interest">
+          <option>Sales training</option><option>Business strategy</option><option>Radio station coaching</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label for="co-where">Where you are<input id="co-where" name="area" type="text" placeholder="City and state. He has a suitcase."></label>
+      <label for="co-note">What you want to fix or grow<textarea id="co-note" name="message" rows="4" placeholder="Sales are flat, the team is new, you just bought a station..."></textarea></label>
+      <button type="submit">Send inquiry</button>
+      <p class="status" role="status" aria-live="polite">Pressing send opens your email app with the message ready to go.</p>
+    </form>
+  </div>
+</section>
+
+<style>
 #careers{background:var(--blue)}
 #careers h2{max-width:14ch}
 .careers{display:grid;grid-template-columns:1.25fr 1fr;gap:34px 56px;align-items:end}
@@ -469,6 +514,7 @@ footer img{width:min(100%,340px);display:block;margin-left:-6px}
       <div><dt>President</dt><dd>Fletcher M. Ford</dd></div>
       <div><dt>Headquarters</dt><dd>210 Emerson Place, Suite 300 (top floor), Davenport, IA 52801</dd></div>
       <div><dt>Leasing and tower space</dt><dd>Use the <a href="#leasing">leasing form</a> and we will reply with what is available.</dd></div>
+      <div><dt>Consulting</dt><dd>Use the <a href="#consulting">consulting form</a> for business and sales consulting.</dd></div>
       <div><dt>Advertising</dt><dd>Use the <a href="#advertise">advertising form</a> for radio, indoor screens or digital, and we will call you back.</dd></div>
       <div><dt>Applicants</dt><dd>Please apply through the <a href="#careers">careers section</a> so your application reaches a manager.</dd></div>
     </dl>
@@ -524,7 +570,7 @@ for (const form of document.querySelectorAll("form.apply")) {
     }
     const data = Object.fromEntries(new FormData(form));
     const attaching = data.attach === "yes"; delete data.attach;
-    const subject = leasing ? "Leasing inquiry: " + data.interest + " (" + data.name + ")" : !applying ? "Advertising inquiry: " + data.interest + " (" + (data.business || data.name) + ")" : "Job application: " + (data.position || "open position") + ", " + data.company + " (" + data.name + ")";
+    const subject = leasing ? "Leasing inquiry: " + data.interest + " (" + data.name + ")" : form.id === "consult-form" ? "Consulting inquiry: " + data.interest + " (" + (data.business || data.name) + ")" : !applying ? "Advertising inquiry: " + data.interest + " (" + (data.business || data.name) + ")" : "Job application: " + (data.position || "open position") + ", " + data.company + " (" + data.name + ")";
     let body = Object.keys(data).filter(k => data[k]).map(k => (LABELS[k] || k) + ": " + data[k]).join("\n");
     if (attaching) body += "\n\nResume: attached to this email. (Applicant: please attach your resume before you press send.)";
     body += "\n\nSent from LoveLocalNow.com";
